@@ -3,104 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eleven — Diagnóstico e Plano de Crescimento</title>
+<title>Eleven — Plano de Crescimento</title>
 <style>
-  :root{--bg:#111827;--ink:#111827;--muted:#4b5563;--accent:#b45309;--accent2:#111827;--soft:#f9fafb;--line:#e5e7eb}
+  :root{--dark:#0b1220;--ink:#0f172a;--muted:#64748b;--gold:#c98a2d;--gold2:#e8b45a;--soft:#f8fafc;--line:#e2e8f0}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
-  header{background:linear-gradient(135deg,#111827,#374151);color:#fff;padding:4rem 1.25rem 3rem;text-align:center}
-  header .tag{display:inline-block;border:1px solid rgba(255,255,255,.35);padding:.25rem .8rem;border-radius:999px;font-size:.85rem;margin-bottom:1rem}
-  header h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin-bottom:.75rem}
-  header p{max-width:44rem;margin:0 auto;color:#d1d5db;font-size:1.08rem}
-  nav{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:.7rem 1rem;text-align:center;z-index:10}
-  nav a{color:var(--ink);text-decoration:none;font-weight:600;margin:0 .7rem;font-size:.95rem}
-  nav a:hover{color:var(--accent)}
-  main{max-width:64rem;margin:0 auto;padding:2.5rem 1.25rem}
-  section{margin-bottom:3rem;scroll-margin-top:4rem}
-  h2{font-size:1.7rem;margin-bottom:.6rem}
-  .lead{color:var(--muted);max-width:46rem;margin-bottom:1.25rem}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
+  header{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 1.25rem;background:radial-gradient(60rem 30rem at 50% -10%,#1e293b,#0b1220);color:#fff}
+  header .tag{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:var(--gold2);margin-bottom:1.2rem}
+  header h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;max-width:56rem}
+  header h1 em{font-style:normal;color:var(--gold2)}
+  header p{max-width:42rem;margin:1.4rem auto 0;color:#cbd5e1;font-size:1.15rem}
+  header .scroll{margin-top:3rem;color:#94a3b8;font-size:.9rem;letter-spacing:.15em;text-transform:uppercase}
+  nav{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:.75rem 1rem;text-align:center;z-index:10}
+  nav a{color:var(--ink);text-decoration:none;font-weight:650;margin:0 .8rem;font-size:.95rem}
+  nav a:hover{color:var(--gold)}
+  main{max-width:68rem;margin:0 auto;padding:3.5rem 1.25rem}
+  section{margin-bottom:4.5rem;scroll-margin-top:4.5rem}
+  .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;color:var(--gold);font-weight:700;margin-bottom:.6rem}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin-bottom:.8rem}
+  .lead{color:var(--muted);font-size:1.1rem;max-width:46rem;margin-bottom:2rem}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:1rem}
+  .step{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:1.1rem;padding:1.6rem 1.3rem}
+  .step .n{font-size:2.6rem;font-weight:850;color:var(--gold);line-height:1}
+  .step h3{margin:.7rem 0 .4rem;font-size:1.12rem}
+  .step p{color:var(--muted);font-size:.97rem}
+  .step .when{display:inline-block;margin-top:.9rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.8rem;font-weight:650;color:var(--ink)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
-  .card{border:1px solid var(--line);border-radius:.9rem;padding:1.35rem;background:#fff;box-shadow:0 1px 3px rgba(17,24,39,.05)}
-  .card h3{color:var(--accent);margin-bottom:.45rem}
-  .card p,.card li{color:var(--muted)}
-  ul{padding-left:1.2rem}
-  .num{font-size:2rem;font-weight:800;color:var(--accent2)}
-  .warn{border-left:4px solid var(--accent)}
-  .ok{border-left:4px solid #047857}
-  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
-  .phase{background:var(--soft);border:1px solid var(--line);border-radius:.9rem;padding:1.35rem}
-  .phase h3{margin-bottom:.5rem}
-  .phase li{color:var(--muted)}
-  .cta{background:var(--bg);color:#fff;border-radius:1rem;padding:2rem;text-align:center}
-  .cta p{color:#d1d5db;max-width:40rem;margin:.5rem auto 0}
+  .card{border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;background:#fff;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+  .card h3{margin-bottom:.45rem}
+  .card p{color:var(--muted)}
+  .num{font-size:2.4rem;font-weight:850;line-height:1.05}
+  .num small{font-size:1rem;color:var(--muted);font-weight:600}
+  .good{border-top:4px solid #047857}.bad{border-top:4px solid #b91c1c}.gold{border-top:4px solid var(--gold)}
+  .quote{background:var(--dark);color:#fff;border-radius:1.2rem;padding:2.4rem;text-align:center}
+  .quote p{font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.4;max-width:48rem;margin:0 auto}
+  .quote em{color:var(--gold2);font-style:normal}
+  .remarks{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+  .remark{border-left:4px solid var(--gold);background:var(--soft);border-radius:0 1rem 1rem 0;padding:1.4rem}
+  .remark h3{margin-bottom:.4rem}.remark p{color:var(--muted)}
+  .cta{background:linear-gradient(135deg,#0b1220,#1e293b);color:#fff;border-radius:1.2rem;padding:2.6rem;text-align:center}
+  .cta p{color:#cbd5e1;max-width:42rem;margin:.7rem auto 0;font-size:1.05rem}
   footer{text-align:center;color:var(--muted);padding:2rem 1rem;border-top:1px solid var(--line)}
-  details{border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.2rem;margin-bottom:.7rem;background:#fff}
-  summary{font-weight:700;cursor:pointer}
-  details p,details li{color:var(--muted)}
 </style>
 </head>
 <body>
 <header>
-  <span class="tag">Estudo de caso · sem custo · 60 dias</span>
-  <h1>Eleven: da loja que espera<br>para a loja que vende</h1>
-  <p>Diagnóstico e plano de crescimento para as 3 lojas — estoque, vendas e migração para o online, com método de indústria aplicado ao varejo.</p>
+  <div class="tag">Estudo de caso · Eleven</div>
+  <h1>Da loja que espera<br>para a loja que <em>vende</em></h1>
+  <p>Um plano de crescimento para as 3 lojas — com método, número e execução. Sem custo, em 60 dias.</p>
+  <div class="scroll">Role para ver o plano ↓</div>
 </header>
 <nav>
-  <a href="#foto">Foto atual</a><a href="#diagnostico">Diagnóstico</a><a href="#plano">Plano 90 dias</a><a href="#indicadores">Indicadores</a><a href="#acordo">Acordo</a>
+  <a href="#plano">O plano</a><a href="#instagram">Primeira análise</a><a href="#leitura">Leitura</a><a href="#proposta">Proposta</a>
 </nav>
 <main>
-  <section id="foto">
-    <h2>A foto atual (o que se vê de fora)</h2>
-    <p class="lead">A Eleven já tem o mais difícil: lojas consolidadas, produto e audiência. O que falta é processo comercial para transformar isso em crescimento.</p>
+  <section id="plano">
+    <div class="kicker">Passo a passo</div>
+    <h2>O plano, em 5 movimentos</h2>
+    <p class="lead">Visão gerencial: cada etapa entrega uma decisão. Os detalhes ficam para a conversa.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Entender</h3><p>Conversa com o dono e leitura dos números das 3 lojas.</p><span class="when">Semana 1</span></div>
+      <div class="step"><div class="n">2</div><h3>Diagnosticar</h3><p>Estoque, grade, margem e operação: onde o dinheiro para e onde a venda escapa.</p><span class="when">Semana 2</span></div>
+      <div class="step"><div class="n">3</div><h3>Priorizar</h3><p>Os 5 achados que mais impactam, com plano por impacto × esforço.</p><span class="when">Entrega</span></div>
+      <div class="step"><div class="n">4</div><h3>Executar</h3><p>Quick wins nas lojas e no online, com acompanhamento de perto.</p><span class="when">30–45 dias</span></div>
+      <div class="step"><div class="n">5</div><h3>Medir e crescer</h3><p>Dashboard semanal e próximos passos: estrutura e expansão online.</p><span class="when">90 dias</span></div>
+    </div>
+  </section>
+
+  <section id="instagram">
+    <div class="kicker">Primeiro case de análise inicial</div>
+    <h2>O Instagram da Eleven, em números</h2>
+    <p class="lead">Antes de qualquer conversa, já fiz uma primeira leitura pública do @eleven_phf. É o retrato de uma operação forte com presença digital subaproveitada.</p>
     <div class="grid">
-      <div class="card ok"><div class="num">3 lojas</div><p>Aterrado e Retiro (Volta Redonda) e Centro (Barra Mansa).</p></div>
-      <div class="card ok"><div class="num">14,8 mil</div><p>Seguidores no Instagram (@eleven_phf) e mais de 4.100 publicações — constância existe.</p></div>
-      <div class="card ok"><div class="num">11x</div><p>Parcelamento sem juros, envio para todo o Brasil e WhatsApp na bio.</p></div>
-      <div class="card warn"><div class="num">10–43</div><p>Curtidas nos posts recentes, com zero comentários. Audiência grande, engajamento pequeno.</p></div>
+      <div class="card good"><div class="num">14,8 mil</div><p>Seguidores — uma audiência construída que hoje quase não é ativada.</p></div>
+      <div class="card good"><div class="num">4.100+</div><p>Publicações — constância rara no varejo local. O hábito existe; falta direção.</p></div>
+      <div class="card good"><div class="num">3 lojas</div><p>Aterrado e Retiro (Volta Redonda) e Centro (Barra Mansa), com envio para todo o Brasil e 11x sem juros.</p></div>
+      <div class="card bad"><div class="num">10–43</div><p>Curtidas nos posts recentes — menos de 0,3% da base. E zero comentários.</p></div>
+    </div>
+  </section>
+
+  <section id="leitura">
+    <div class="kicker">Leitura</div>
+    <h2>O que esses números dizem</h2>
+    <div class="remarks">
+      <div class="remark"><h3>Catálogo, não conversa</h3><p>Foto de produto + preço + hashtag, com legendas repetidas. O feed informa, mas não cria desejo nem relacionamento.</p></div>
+      <div class="remark"><h3>Audiência parada</h3><p>14,8 mil pessoas seguem a loja e quase ninguém reage. Não é falta de público — é falta de conteúdo que ativa.</p></div>
+      <div class="remark"><h3>Sem rosto, sem prova</h3><p>Nada de provador, bastidores ou cliente usando. Em moda feminina, quem vende é a identificação.</p></div>
+      <div class="remark"><h3>Caminho de compra frágil</h3><p>Bio manda para os stories e para o link, mas o feed não conduz até o WhatsApp. Interesse que nasce, morre no caminho.</p></div>
     </div>
     <br>
-    <div class="grid">
-      <div class="card warn"><h3>Instagram de catálogo</h3><p>Foto de produto + preço + hashtag, legendas repetidas. Vitrine parada: não cria desejo, não conversa, não vende.</p></div>
-      <div class="card warn"><h3>Venda que espera</h3><p>O modelo atual depende de quem passa na porta. Sem rotina ativa de vendas, o crescimento fica refém do movimento da rua.</p></div>
-      <div class="card warn"><h3>Decisão no feeling</h3><p>Sem indicadores de giro, grade e margem, a compra da coleção e o destino do encalhe são decididos sem número.</p></div>
-    </div>
+    <div class="quote"><p>A Eleven já tem loja, produto e público.<br>Falta <em>processo comercial</em> para transformar isso em crescimento.</p></div>
   </section>
 
-  <section id="diagnostico">
-    <h2>Diagnóstico em 2 semanas</h2>
-    <p class="lead">Antes de opinar, medir. O diagnóstico olha as 3 lojas com os mesmos critérios e entrega os achados com impacto estimado em reais.</p>
-    <details open><summary>1 · Conversa e dados</summary><p>Entrevista com o dono e coleta dos últimos 6–12 meses: vendas, estoque por modelo/cor/numeração, compras, margem e custos por loja.</p></details>
-    <details><summary>2 · Estoque e grade</summary><ul><li>Curva ABC: quais modelos geram 80% da venda</li><li>Ruptura: numerações que faltam nos campeões</li><li>Encalhe: estoque antigo e dinheiro parado</li><li>Comparativo entre as 3 lojas</li></ul></details>
-    <details><summary>3 · Vendas e margem</summary><ul><li>Ticket médio, peças por venda e conversão</li><li>Margem real por marca e categoria</li><li>Observação do atendimento e do provador</li></ul></details>
-    <details><summary>4 · Online</summary><ul><li>Instagram: conteúdo, frequência e caminho até a compra</li><li>WhatsApp: catálogo, respostas e lista de clientes</li><li>Google e concorrentes locais</li></ul></details>
-    <details><summary>5 · Entrega</summary><p>Relatório curto com os 5 principais achados, impacto estimado e plano de 90 dias priorizado por impacto × esforço.</p></details>
-  </section>
-
-  <section id="plano">
-    <h2>Plano de 90 dias</h2>
-    <div class="timeline">
-      <div class="phase"><h3>0–30 dias · Quick wins</h3><ul><li>Remanejar estoque entre lojas</li><li>Ação planejada para encalhe</li><li>WhatsApp Business com catálogo organizado</li><li>Registro de venda perdida (modelo/número que faltou)</li><li>Rotina de conteúdo: provador e bastidores</li></ul></div>
-      <div class="phase"><h3>30–90 dias · Estrutura</h3><ul><li>Política de compras guiada por giro</li><li>Calendário comercial das coleções</li><li>Lista de clientes ativa (aniversário, novidades)</li><li>Dashboard semanal de 1 página</li><li>Treinamento rápido da equipe</li></ul></div>
-      <div class="phase"><h3>90+ dias · Online</h3><ul><li>Loja no Instagram Shopping</li><li>Marketplace selecionado</li><li>Provador em casa para clientes locais</li><li>Campanhas locais segmentadas</li></ul></div>
-    </div>
-  </section>
-
-  <section id="indicadores">
-    <h2>Indicadores semanais (dashboard de 1 página)</h2>
-    <div class="grid">
-      <div class="card"><h3>Vendas</h3><p>Faturamento, ticket médio e peças por venda, por loja.</p></div>
-      <div class="card"><h3>Estoque</h3><p>Giro, % de estoque antigo e ruptura nos modelos A.</p></div>
-      <div class="card"><h3>Online</h3><p>Vendas pelo WhatsApp e Instagram, respostas e conversão.</p></div>
-      <div class="card"><h3>Margem</h3><p>Margem bruta por categoria e por marca.</p></div>
-    </div>
-  </section>
-
-  <section id="acordo" class="cta">
-    <h2>A proposta</h2>
-    <p><strong>Estudo de caso sem custo, por 60 dias:</strong> diagnóstico em 2 semanas + acompanhamento da implantação das primeiras ações. Em troca, autorização para usar o caso de forma anonimizada no portfólio do consultor. Dados com confidencialidade total e, ao final, proposta de continuidade sem obrigação.</p>
-    <p style="margin-top:1rem">Thiago Eller — engenheiro, mestre em Engenharia de Produção e gerente de Supply Chain.<br>Processo, estoque e indicadores da indústria, aplicados ao varejo.</p>
+  <section id="proposta" class="cta">
+    <div class="kicker" style="color:var(--gold2)">Proposta</div>
+    <h2>Estudo de caso sem custo · 60 dias</h2>
+    <p>Diagnóstico completo das 3 lojas + acompanhamento das primeiras ações. Em troca, uso do caso de forma anonimizada no meu portfólio. Confidencialidade total e, ao final, proposta de continuidade sem obrigação.</p>
+    <p style="margin-top:1.2rem"><strong style="color:#fff">Thiago Eller</strong> · engenheiro, mestre em Engenharia de Produção e gerente de Supply Chain.<br>Processo, estoque e indicadores da indústria, aplicados ao varejo.</p>
   </section>
 </main>
-<footer>Eleven · Diagnóstico e plano de crescimento · Thiago Eller Consultoria</footer>
+<footer>Eleven · Plano de crescimento · Thiago Eller Consultoria</footer>
 </body>
 </html>
